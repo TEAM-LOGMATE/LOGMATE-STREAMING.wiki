@@ -93,5 +93,5 @@ WebSocket 클라이언트를 통해 위 URL로 연결합니다.
 }
 ```
 
-> 로그 파싱 구조체의 세부 형식은 각 [로그 타입 명세]() 를 참고하세요.
+> 로그 파싱 구조체의 세부 형식은 각 [로그 타입 명세](https://github.com/TEAM-LOGMATE/LOGMATE-STREAMING/wiki/Log-Format) 를 참고하세요.
 
