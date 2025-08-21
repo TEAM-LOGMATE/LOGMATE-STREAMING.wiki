@@ -31,11 +31,9 @@ Content-Type: application/json
 
 ### 🔸 Response
 
-```json
-{
-  "code": 2000,
-}
-```
+
+- **HTTP Status**: `200 OK`
+- **설명**: 요청이 성공적으로 처리되었으며, 응답 본문은 없습니다.
 
 ---
 
@@ -75,8 +73,5 @@ Content-Type: application/json
 
 ### 🔸 Response
 
-```json
-{
-  "code": 2000,
-}
-```
+- **HTTP Status**: `200 OK`
+- **설명**: 요청이 성공적으로 처리되었으며, 응답 본문은 없습니다.
