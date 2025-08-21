@@ -49,7 +49,49 @@ WebSocket 클라이언트를 통해 위 URL로 연결합니다.
 - 인증 실패
 ---
 
-## 참고
+## 응답 메시지 포맷
+`LogEnvelope`는 WebSocket을 통해 LogMate Streaming Server가 로그 구독자에게 전송하는 메시지 구조입니다.
 
-WebSocket API는 로그 스트리밍 대시보드와 같은 실시간 모니터링 기능 구현 시 사용됩니다.
-보다 상세한 로그 포맷은 Agent에 적용된 로그 파서별로 상이하며, 종류는 [Log Format Wiki](https://github.com/TEAM-LOGMATE/LOGMATE-STREAMING/wiki) 문서를 참고해 주세요.
+### JSON 구조
+
+```json
+{
+  "logType": "springboot | tomcat",
+  "log": { ... }, 
+  "agentId": "string",
+  "thNum": "string",
+  "aiScore": 0.95
+}
+```
+
+### 필드 설명
+
+| 필드명    | 타입     | 설명 |
+|-----------|----------|------|
+| `logType` | `string` | 로그 종류 (예: `springboot`, `tomcat`) |
+| `log`     | `object` | 실제 로그 데이터 객체 (로그 타입에 따라 `SpringBootParsedLog`, `TomcatAccessParsedLog` 등 다름) |
+| `agentId` | `string` | 로그를 전송한 Agent의 ID |
+| `thNum`   | `string` | Agent 내 Thread 또는 Tailer 고유 번호 |
+| `aiScore` | `float`  | AI 이상 탐지 스코어 (선택적, null 가능) |
+
+### 사용 예시
+
+```json
+{
+  "logType": "springboot",
+  "log": {
+    "timestamp": "2025-08-20T12:34:56",
+    "level": "ERROR",
+    "message": "Database connection failed",
+    "thread": "main",
+    "logger": "com.example.MyService",
+    "userCode": "team-core"
+  },
+  "agentId": "agent-123",
+  "thNum": "0",
+  "aiScore": null
+}
+```
+
+> 로그 파싱 구조체의 세부 형식은 각 [로그 타입 명세]() 를 참고하세요.
+
