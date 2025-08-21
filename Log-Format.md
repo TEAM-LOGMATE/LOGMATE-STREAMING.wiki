@@ -1,5 +1,5 @@
 
-# 📄 Log Format Specification
+# Log Format Specification
 
 LogMate Agent는 다양한 로그 포맷을 수집하고 LogMate Streaming Server로 전송합니다. 현재 지원되는 로그 포맷은 다음과 같습니다.
 
