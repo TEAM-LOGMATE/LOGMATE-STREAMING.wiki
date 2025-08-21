@@ -1,4 +1,4 @@
-# 📘 Log-Streaming Server API 명세서
+# Log-Streaming Server API 명세서
 ## 1. `POST /log-mate/logs/springboot/{agentId}/{thNum}`
 
 스프링 부트 로그를 업로드합니다.
